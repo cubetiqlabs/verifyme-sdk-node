@@ -7,10 +7,10 @@
   "homepage": "https://verifyme.cubis.tech",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cubetiqlabs/verifyme.git"
+    "url": "git+https://github.com/cubetiqlabs/verifyme-sdk-node.git"
   },
   "bugs": {
-    "url": "https://github.com/cubetiqlabs/verifyme/issues"
+    "url": "https://github.com/cubetiqlabs/verifyme-sdk-node/issues"
   },
   "keywords": [
     "verifyme",
