@@ -1,0 +1,98 @@
+{
+  "name": "@cubis/verifyme",
+  "version": "0.0.4",
+  "description": "Verifyme SDK for JavaScript and TypeScript: send and verify one-time codes over SMS, Email and Telegram, embed the verification widget (React, Vue or any framework), and verify webhooks.",
+  "license": "MIT",
+  "author": "Sambo Chea <sombochea@cubis.tech>",
+  "homepage": "https://verifyme.cubis.tech",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cubetiqlabs/verifyme.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cubetiqlabs/verifyme/issues"
+  },
+  "keywords": [
+    "verifyme",
+    "otp",
+    "2fa",
+    "mfa",
+    "verification",
+    "sms",
+    "email",
+    "telegram",
+    "totp",
+    "react",
+    "vue"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js",
+      "require": "./dist/cjs/browser.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js",
+      "require": "./dist/cjs/react.js"
+    },
+    "./vue": {
+      "types": "./dist/vue.d.ts",
+      "import": "./dist/vue.js",
+      "require": "./dist/cjs/vue.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && echo '{\"type\":\"commonjs\"}' > dist/cjs/package.json",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "release": "bun run ../release.ts",
+    "prepublishOnly": "bun run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "vue": ">=3.3"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vue": "^3.5.46"
+  },
+  "config": {
+    "tagPrefix": "sdk-node-v"
+  }
+}

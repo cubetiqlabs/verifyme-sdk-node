@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    // ESM syntax compiled down to require(); the ESM build keeps it verbatim.
+    "verbatimModuleSyntax": false,
+    "declaration": false,
+    "noEmit": false,
+    "rootDir": "src",
+    "outDir": "dist/cjs"
+  },
+  "include": ["src"]
+}
