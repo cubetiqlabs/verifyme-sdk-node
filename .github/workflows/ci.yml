@@ -1,0 +1,68 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    test:
+        name: Check, test and build
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v7
+
+            - name: Set up Bun
+              uses: oven-sh/setup-bun@v2
+
+            # The oldest Node.js that package.json "engines" supports; the
+            # built package is loaded with it below.
+            - name: Set up Node.js
+              uses: actions/setup-node@v7
+              with:
+                  node-version: 20
+
+            - name: Install dependencies
+              run: bun install --frozen-lockfile
+
+            - name: Typecheck
+              run: bun run typecheck
+
+            - name: Test
+              run: bun test
+
+            - name: Build
+              run: bun run build
+
+            # Loads every entry point in package.json "exports" by its public
+            # name, as both an ES module and a CommonJS module.
+            - name: Check that the build loads
+              run: |
+                  cat > /tmp/load.mjs <<'EOF'
+                  import { createRequire } from "node:module";
+                  import { pathToFileURL } from "node:url";
+                  const require = createRequire(process.cwd() + "/package.json");
+                  const { name, exports } = require("./package.json");
+                  const named = (mod) => Object.keys(mod).filter((k) => k !== "default" && k !== "module.exports").sort();
+                  for (const [key, entry] of Object.entries(exports)) {
+                    if (!entry.import) continue;
+                    const id = name + key.slice(1);
+                    const esm = named(await import(pathToFileURL(entry.import)));
+                    const cjs = named(require(id));
+                    if (!esm.length || esm.join() !== cjs.join()) {
+                      throw new Error(`${id}: ESM exports [${esm}], CommonJS exports [${cjs}]`);
+                    }
+                    console.log(`${id}: ${esm.join(", ")}`);
+                  }
+                  EOF
+                  node /tmp/load.mjs
