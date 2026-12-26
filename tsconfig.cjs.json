@@ -1,10 +1,13 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "module": "NodeNext",
+    // Not NodeNext: with "type": "module" in package.json that emits ESM here too.
+    "module": "CommonJS",
+    "moduleResolution": "Bundler",
     // ESM syntax compiled down to require(); the ESM build keeps it verbatim.
     "verbatimModuleSyntax": false,
     "declaration": false,
+    "types": [],
     "noEmit": false,
     "rootDir": "src",
     "outDir": "dist/cjs"

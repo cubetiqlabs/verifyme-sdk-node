@@ -9,6 +9,8 @@
     "noUnusedLocals": true,
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
+    // TypeScript 6+ no longer includes every @types package by itself; the tests need bun:test.
+    "types": ["bun"],
     "skipLibCheck": true,
     "declaration": true,
     "sourceMap": true,
