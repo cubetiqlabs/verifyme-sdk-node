@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `otp.verify` accepts an optional `period`, for authenticator secrets that were
+  not generated at 30 seconds. An API that predates the field ignores it.
+
 ## 0.0.1 — 2026-09-22
 
 Full rewrite. Breaking: the client now throws `VerifymeError` instead of

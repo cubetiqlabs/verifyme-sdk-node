@@ -148,6 +148,11 @@ export interface GeneratedTotp {
 export interface VerifyTotpInput {
   secret: string
   code: string
+  /**
+   * Seconds each code lasts, at least 1. Defaults to 30. Send it when the secret
+   * was generated with another period: use the `period` in its `otpauth://` URL.
+   */
+  period?: number
 }
 
 export interface VerifiedTotp {
