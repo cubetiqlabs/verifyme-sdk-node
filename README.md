@@ -65,8 +65,13 @@ Other calls:
 await verifyme.status(token) // { status, target, created_at } — costs no attempt
 await verifyme.otp.generate({ issuer: "Acme", account_name: "a@b.co" }) // TOTP
 await verifyme.otp.verify({ secret, code })
+await verifyme.otp.verify({ secret, code, period: 90 }) // secret enrolled at 90 seconds
 await verifyme.botauth.create({ target, type: "telegram_bot" }) // Telegram login
 ```
+
+Authenticator codes are checked at 30 seconds unless you send `period`. It must
+match the `period` in the secret's `otpauth://` URL, so store it with the secret
+if you use more than one.
 
 Every method takes `{ signal }` as a second argument, and the client takes
 `{ baseUrl, timeout, headers, fetch }` — point `baseUrl` at your own instance

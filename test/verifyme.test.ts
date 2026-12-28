@@ -189,6 +189,17 @@ describe("status, widget and otp", () => {
     expect(verified.valid).toBe(true)
   })
 
+  test("sends the totp period only when the caller gives one", async () => {
+    const { fetch: f, calls } = stub(200, { valid: true })
+    await client(f).otp.verify({ secret: "BASE32", code: "123456", period: 90 })
+    await client(f).otp.verify({ secret: "BASE32", code: "123456" })
+
+    expect(calls.map((call) => JSON.parse(String(call.init.body)))).toEqual([
+      { secret: "BASE32", code: "123456", period: 90 },
+      { secret: "BASE32", code: "123456" },
+    ])
+  })
+
   test("starts and polls a bot auth", async () => {
     const created = stub(200, { state: "st", exp: 1 })
     await client(created.fetch).botauth.create({ target: "+85512345678", type: "telegram_bot" })
